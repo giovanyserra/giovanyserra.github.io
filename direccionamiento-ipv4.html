@@ -1,0 +1,209 @@
+<!doctype html>
+<html>
+
+<head>
+  <title>Direccionamiento IPv4 | Portfolio de Giovany</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://use.fontawesome.com/releases/v5.2.0/css/all.css" media="screen" rel="stylesheet" type="text/css" />
+  <link href="css/frame.css" media="screen" rel="stylesheet" type="text/css" />
+  <link href="css/controls.css" media="screen" rel="stylesheet" type="text/css" />
+  <link href="css/custom.css" media="screen" rel="stylesheet" type="text/css" />
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300,700' rel='stylesheet' type='text/css'>
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,700" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/footer.js"></script>
+  <style>
+    .menu-index {
+      color: rgb(255, 255, 255) !important;
+      opacity: 1 !important;
+      font-weight: 700 !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="menu-container"></div>
+  <div class="content-container">
+    <div class="banner" style="background: url('img/headimage.jpg') no-repeat center; background-size: cover; height: 260px;"></div>
+    <div class="banner">
+      <div class="banner-table flex-column">
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <p class="text no-bottom-margin"><a href="temas-redes.html"><i class="fas fa-arrow-left"></i> Volver a Temas de Redes</a></p>
+            <h2 class="add-top-margin-small">Direccionamiento IPv4</h2>
+            <p class="text">
+              Una guía clara y práctica para entender cómo se identifican los dispositivos en una red IPv4, cómo se divide una dirección en red y host, y cómo comprobar la conectividad con un ejemplo en Packet Tracer.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="content-table flex-column">
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>¿Qué es una dirección IPv4?</h2>
+            <hr>
+            <p class="text">
+              IPv4 (Internet Protocol version 4) es el protocolo de capa de red que permite identificar interfaces y entregar paquetes entre dispositivos. Una dirección IPv4 es un número de <strong>32 bits</strong>, que se suele escribir en <strong>notación decimal punteada</strong>: cuatro octetos separados por puntos, por ejemplo
+              <code>182.98.0.1</code>.
+            </p>
+            <p class="text">
+              Con 32 bits existen 2<sup>32</sup> direcciones posibles (aproximadamente 4.300 millones). Cuando surgio el protocolo IPv4, se pensó que el espacio de direcciones sería suficiente para cubrir todas las necesidades de conectividad. Sin embargo, con el crecimiento exponencial de la red, se agotó rápidamente. Aunque se han desarrollado soluciones que aparecen en otro tema, IPv4 sigue siendo la base de la mayoría de redes corporativas,
+              domésticas y de laboratorio.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>Red, host y máscara</h2>
+            <hr>
+            <p class="text">
+              Una dirección IPv4 no representa solo "un equipo": se divide en dos partes. La <strong>porción de red</strong> identifica la red a la que pertenece la interfaz, y la
+              <strong>porción de host</strong> identifica al dispositivo dentro de esa red. La frontera entre ambas la define la <strong>máscara de subred</strong> o el prefijo CIDR.
+            </p>
+            <p class="text">
+              Por ejemplo, en <code>182.98.0.10/24</code> el prefijo <code>/24</code> indica que los primeros 24 bits
+              (los tres primeros octetos) corresponden a la red y los 8 bits restantes al host:
+            </p>
+            <ul>
+              <li><strong>Dirección IP:</strong> <code>182.98.0.10</code></li>
+              <li><strong>Máscara:</strong> <code>255.255.255.0</code> (equivalente a <code>/24</code>)</li>
+              <li><strong>Red:</strong> <code>182.98.0.0</code></li>
+              <li><strong>Broadcast:</strong> <code>182.98.0.255</code></li>
+              <li><strong>Hosts utilizables:</strong> <code>182.98.0.1</code> a <code>182.98.0.254</code> (254 direcciones)</li>
+              <li><strong>Gateway (ejemplo):</strong> <code>182.98.0.254</code>, la puerta de salida hacia otras redes</li>
+            </ul>
+            <p class="text">
+              La dirección de red y la de broadcast no se asignan a hosts: la primera identifica la subred y la segunda se usa para enviar tráfico a todos los dispositivos de ese segmento.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>Conceptos clave</h2>
+            <hr>
+            <ul>
+              <li><strong>Dirección unicast:</strong> identifica una única interfaz. Es la que se asigna normalmente a un PC, servidor o puerto de router.</li>
+              <li><strong>Dirección de red:</strong> representa la subred completa (todos los bits de host en 0).</li>
+              <li><strong>Dirección de broadcast:</strong> alcanza a todos los hosts de la subred local (bits de host en 1).</li>
+              <li><strong>Gateway predeterminado:</strong> router al que se envía el tráfico cuyo destino está fuera de la red local.</li>
+              <li><strong>Subred (subnetting):</strong> división de un bloque de direcciones en redes más pequeñas para organizar y optimizar el uso del espacio.</li>
+              <li><strong>Dirección pública/privada:</strong> las privadas (por ejemplo <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>) se usan dentro de redes locales; las públicas son enrutables en Internet.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>Rangos privados y direcciones especiales</h2>
+            <hr>
+            <p class="text">Conocer estos rangos evita conflictos de direccionamiento y facilita el diagnóstico:</p>
+            <div class="custom-table-container center add-top-margin-small">
+              <table class="custom-table">
+                <thead>
+                  <tr class="bg-color-gray">
+                    <th>Rango / Dirección</th>
+                    <th class="text-center">Uso</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>10.0.0.0/8</code></td>
+                    <td class="text-center">Red privada (RFC 1918)</td>
+                  </tr>
+                  <tr class="bg-color-light-gray">
+                    <td><code>172.16.0.0/12</code></td>
+                    <td class="text-center">Red privada (RFC 1918)</td>
+                  </tr>
+                  <tr>
+                    <td><code>192.168.0.0/16</code></td>
+                    <td class="text-center">Red privada (RFC 1918)</td>
+                  </tr>
+                  <tr class="bg-color-light-gray">
+                    <td><code>127.0.0.0/8</code></td>
+                    <td class="text-center">Loopback (pruebas locales, p. ej. <code>127.0.0.1</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>169.254.0.0/16</code></td>
+                    <td class="text-center">Enlace local (APIPA, autoconfiguración sin DHCP)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>Verificar conectividad: el ping</h2>
+            <hr>
+            <p class="text">
+              La prueba más básica de conectividad es <code>ping</code>, que usa mensajes <strong>ICMP</strong> (Echo Request/Reply).
+              Si el destino responde, confirmamos que existe un camino válido de ida y vuelta a nivel IP y que la interfaz remota está activa.
+            </p>
+            <p class="text">
+              Un resultado como <em>"4 paquetes enviados, 4 respuestas, 0% pérdida"</em> indica conectividad correcta.
+              El valor <strong>TTL</strong> (Time To Live) muestra cuántos saltos puede dar un paquete antes de descartarse; su valor observado
+              también ayuda a intuir el sistema o la distancia al destino.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>Ejemplo en Packet Tracer: subredes enrutadas por un único router</h2>
+            <hr>
+            <p class="text">
+              El siguiente escenario (Cisco Packet Tracer) muestra dos subredes conectadas a través de un <strong>único router</strong>,
+              que actúa como gateway de cada segmento (interfaz <code>.254</code> en cada red). Con switches 2960 en la LAN y un
+              plan de direccionamiento <code>/24</code>, se configura la IP y la puerta de enlace en los hosts y se comprueba la
+              comunicación con <code>ping</code>.
+            </p>
+            <p class="text">
+              Es un ejemplo pequeño, pero resume el flujo real de trabajo: definir el plan de direccionamiento, configurar las interfaces del router y de los hosts, y verificar la conectividad extremo a extremo.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-item-stretch flex-column">
+            <img class="image" src="img/redes/ipv4-packet-tracer-2.png" alt="Escenario en Packet Tracer: tres subredes con máscaras diferentes conectadas por un único router">
+            <p class="image-caption">Escenario en Packet Tracer: tres subredes con máscaras diferentes conectadas por un único router.</p>
+          </div>
+          <div class="flex-item flex-item-stretch flex-column">
+            <img class="image" src="img/redes/ipv4-packet-tracer-1.png" alt="Prueba de conectividad en Packet Tracer mediante ping">
+            <p class="image-caption">Prueba de conectividad en Packet Tracer mediante <code>ping</code>.</p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>Resumen</h2>
+            <hr>
+            <p class="text">
+              Una dirección IPv4 identifica una interfaz usando 32 bits y se expresa en notación decimal punteada. Junto con la
+              máscara (o prefijo CIDR) permite separar la porción de red de la porción de host, lo que define la subred, el rango
+              de direcciones utilizables y la dirección de broadcast. Con estos conceptos se puede planificar un esquema de
+              direccionamiento, configurar correctamente hosts y routers (gateway) y verificar la comunicación con herramientas
+              básicas como <code>ping</code>.
+            </p>
+            <p class="text">
+              <a href="temas-redes.html"><i class="fas fa-arrow-left"></i> Volver a Temas de Redes</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="footer-container" id="Contacto"></div>
+  </div>
+</body>
+
+</html>
