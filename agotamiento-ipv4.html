@@ -1,0 +1,272 @@
+<!doctype html>
+<html>
+
+<head>
+  <title>Agotamiento de IPv4 y alternativas | Portfolio de Giovany</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://use.fontawesome.com/releases/v5.2.0/css/all.css" media="screen" rel="stylesheet" type="text/css" />
+  <link href="css/frame.css" media="screen" rel="stylesheet" type="text/css" />
+  <link href="css/controls.css" media="screen" rel="stylesheet" type="text/css" />
+  <link href="css/custom.css" media="screen" rel="stylesheet" type="text/css" />
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,700' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300,700' rel='stylesheet' type='text/css'>
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,700" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/footer.js"></script>
+  <style>
+    .menu-index {
+      color: rgb(255, 255, 255) !important;
+      opacity: 1 !important;
+      font-weight: 700 !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="menu-container"></div>
+  <div class="content-container">
+    <div class="banner" style="background: url('img/headimage.jpg') no-repeat center; background-size: cover; height: 260px;"></div>
+    <div class="banner">
+      <div class="banner-table flex-column">
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <p class="text no-bottom-margin"><a href="temas-redes.html"><i class="fas fa-arrow-left"></i> Volver a Temas de Redes</a></p>
+            <h2 class="add-top-margin-small">Agotamiento de direcciones IPv4 y alternativas</h2>
+            <p class="text">
+              IPv4 ofrece alrededor de 4.300 millones de direcciones. Parecían suficientes en los años 80, pero el crecimiento
+              de Internet las agotó. Aquí se explica por qué ocurrió y qué soluciones se idearon e implementaron para mitigar
+              el problema.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="content-table flex-column">
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>¿Por qué se agotaron las direcciones IPv4?</h2>
+            <hr>
+            <p class="text">
+              Una dirección IPv4 usa 32 bits, lo que define un espacio máximo de 2<sup>32</sup> direcciones (4.294.967.296).
+              En la práctica, el número utilizable es menor: hay bloques reservados (loopback, enlace local, multicast, uso
+              experimental) y, durante mucho tiempo, la asignación fue muy ineficiente.
+            </p>
+            <p class="text">
+              En los primeros años de Internet se usó el <strong>direccionamiento con clases</strong> (clase A, B y C). Los bloques
+              se entregaban en tamaños fijos: una clase A otorgaba 16,7 millones de direcciones a una sola organización y una
+              clase C solo 254. Esto provocó un gran desperdicio: muchas direcciones asignadas nunca se usaban, pero tampoco
+              podían entregarse a otros.
+            </p>
+            <p class="text">
+              A esto se sumó el crecimiento explosivo de Internet: más usuarios, redes móviles, dispositivos domésticos y,
+              más recientemente, el Internet de las cosas (IoT). El resultado fue inevitable: el espacio público de IPv4 se agotó.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>Hitos del agotamiento</h2>
+            <hr>
+            <ul>
+              <li><strong>3 de febrero de 2011:</strong> la IANA (autoridad global) asignó los últimos cinco bloques /8 a los cinco RIR (registros regionales de Internet), agotando su pool central.</li>
+              <li><strong>2011–2019:</strong> los RIR fueron agotando sus reservas regionales (APNIC en 2011, RIPE NCC en 2012, LACNIC en 2014, ARIN en 2015 y AFRINIC en 2017/2019). Desde entonces, las nuevas asignaciones son muy limitadas o se hacen mediante listas de espera y transferencia de bloques existentes.</li>
+            </ul>
+            <p class="text">
+              El agotamiento no "apagó" Internet, pero sí obligó a depender de mecanismos de mitigación y a acelerar la adopción de IPv6.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>Alternativas para mitigar el agotamiento</h2>
+            <hr>
+            <p class="text">
+              Las soluciones se pueden agrupar en dos tipos: las que <strong>alargaron la vida de IPv4</strong> usando mejor el espacio
+              existente, y la que <strong>resuelve el problema de raíz</strong> ampliando el espacio de direcciones.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h3>1. CIDR (enrutamiento entre dominios sin clases)</h3>
+            <p class="text">
+              <strong>CIDR</strong> (<em>Classless Inter-Domain Routing</em>, RFC 4632) eliminó la rigidez de las clases A/B/C.
+              Permite asignar bloques de direcciones del tamaño que realmente se necesita, usando prefijos de longitud variable
+              (por ejemplo <code>/20</code>, <code>/27</code>). Además, facilita la <strong>agregación de rutas</strong> (route summarization),
+              reduciendo el tamaño de las tablas de enrutamiento en Internet.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h3>2. VLSM (máscaras de subred de longitud variable)</h3>
+            <p class="text">
+              <strong>VLSM</strong> (<em>Variable Length Subnet Mask</em>) aplica la misma idea dentro de una organización:
+              una red se subdivide en subredes de distintos tamaños según la necesidad real de cada segmento (por ejemplo,
+              una subred /30 para un enlace punto a punto y una /24 para una LAN). Así se aprovechan direcciones que, con
+              una máscara fija, quedarían desperdiciadas.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h3>3. Direccionamiento privado y NAT/NAPT</h3>
+            <p class="text">
+              La RFC 1918 reservó rangos de <strong>direcciones privadas</strong> (<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>,
+              <code>192.168.0.0/16</code>) que pueden reutilizarse en cualquier red interna, pero que no son enrutables en Internet.
+            </p>
+            <p class="text">
+              Para que esos equipos accedan a Internet, se usa <strong>NAT</strong> (<em>Network Address Translation</em>) y, sobre todo,
+              <strong>NAPT/PAT</strong> (traducción de puertos), que permite que <strong>muchos dispositivos compartan una sola dirección
+              pública</strong>. Es la medida que más ha frenado el agotamiento en la práctica (es lo que hace el router doméstico).
+            </p>
+            <p class="text">
+              <strong>Limitación:</strong> NAT rompe el modelo extremo a extremo de Internet, complica aplicaciones que inician conexiones
+              entrantes (servidores, VoIP, juegos, P2P) y añade complejidad al diagnóstico.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h3>4. Asignación dinámica con DHCP</h3>
+            <p class="text">
+              <strong>DHCP</strong> (<em>Dynamic Host Configuration Protocol</em>, RFC 2131) asigna direcciones de forma temporal (por
+              concesión). Una dirección que no se usa se devuelve al pool y puede asignarse a otro equipo. Esto es más eficiente que
+              la asignación estática cuando hay más dispositivos que direcciones disponibles en distintos momentos.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h3>5. Recuperación y transferencia de direcciones</h3>
+            <p class="text">
+              Los RIR han aplicado políticas más estrictas para justificar nuevas asignaciones y han promovido la
+              <strong>recuperación</strong> de bloques no utilizados. También existe un <strong>mercado de transferencias</strong> de
+              direcciones IPv4, donde organizaciones que no las necesitan las venden o ceden a otras. Es una solución económica y temporal,
+              no técnica: no crea nuevas direcciones.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h3>6. IPv6: la solución definitiva</h3>
+            <p class="text">
+              <strong>IPv6</strong> (RFC 8200) reemplaza las direcciones de 32 bits por direcciones de <strong>128 bits</strong>, lo que
+              ofrece un espacio prácticamente inagotable (2<sup>128</sup> direcciones, ~3,4 × 10<sup>38</sup>). Además, simplifica la
+              cabecera, mejora el soporte de autoconfiguración (SLAAC) y elimina la necesidad de NAT para conservar direcciones.
+            </p>
+            <p class="text">
+              Como IPv4 e IPv6 no son compatibles directamente, la transición es gradual y conviven mediante mecanismos como:
+            </p>
+            <ul>
+              <li><strong>Doble pila (dual-stack):</strong> los equipos ejecutan IPv4 e IPv6 a la vez.</li>
+              <li><strong>Túneles:</strong> encapsulan tráfico IPv6 dentro de IPv4 (u otro transporte) para atravesar redes que no lo soportan.</li>
+              <li><strong>Traducción (NAT64/DNS64):</strong> permite que clientes solo-IPv6 accedan a servicios que solo ofrecen IPv4.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>Resumen comparativo</h2>
+            <hr>
+            <div class="custom-table-container center add-top-margin-small">
+              <table class="custom-table">
+                <thead>
+                  <tr class="bg-color-gray">
+                    <th>Mecanismo</th>
+                    <th class="text-center">Qué aporta</th>
+                    <th class="text-center">Limitación principal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>CIDR / VLSM</td>
+                    <td class="text-center">Asignación más eficiente y tablas de rutas más pequeñas</td>
+                    <td class="text-center">No aumenta el espacio total</td>
+                  </tr>
+                  <tr class="bg-color-light-gray">
+                    <td>NAT / NAPT + direcciones privadas</td>
+                    <td class="text-center">Muchos hosts comparten una IP pública</td>
+                    <td class="text-center">Rompe el extremo a extremo; complica algunos servicios</td>
+                  </tr>
+                  <tr>
+                    <td>DHCP</td>
+                    <td class="text-center">Reutiliza direcciones mediante concesiones temporales</td>
+                    <td class="text-center">Solo optimiza dentro del espacio disponible</td>
+                  </tr>
+                  <tr class="bg-color-light-gray">
+                    <td>Transferencia de bloques</td>
+                    <td class="text-center">Redistribuye direcciones ociosas</td>
+                    <td class="text-center">Solución temporal y de mercado, no técnica</td>
+                  </tr>
+                  <tr>
+                    <td>IPv6</td>
+                    <td class="text-center">Espacio de direcciones prácticamente ilimitado</td>
+                    <td class="text-center">Adopción gradual; requiere coexistencia con IPv4</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+                <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>Ejemplo en Packet Tracer: VLSM con dos routers</h2>
+            <hr>
+            <p class="text">
+              El siguiente escenario muestra cuatro subredes interconectadas mediante <strong>dos routers</strong>. Para aprovechar
+              el espacio de direcciones se aplicó <strong>VLSM</strong> (máscaras de longitud variable), asignando a cada segmento
+              un prefijo acorde a su tamaño real en lugar de usar una sola máscara fija para toda la red.
+            </p>
+            <p class="text">
+              La tabla de enrutamiento permite verificar cómo cada red queda registrada con su prefijo correspondiente, lo que
+              evidencia el uso de máscaras de distinta longitud dentro del mismo esquema de direccionamiento.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-item-stretch flex-column">
+            <img class="image" src="img/redes/ipv4-packet-tracer-3.png" alt="Escenario en Packet Tracer con cuatro subredes conectadas por dos routers usando VLSM">
+            <p class="image-caption">Topología: cuatro subredes conectadas mediante dos routers.</p>
+          </div>
+          <div class="flex-item flex-item-stretch flex-column">
+            <img class="image" src="img/redes/ipv4-packet-tracer-4.png" alt="Tabla de enrutamiento mostrando redes con prefijos de longitud variable">
+            <p class="image-caption">Tabla de enrutamiento con redes y longitudes de prefijo (máscaras variables - VLSM).</p>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <div class="flex-item flex-column">
+            <h2>Resumen</h2>
+            <hr>
+            <p class="text">
+              El agotamiento de IPv4 no se resolvió con una sola medida, sino con una combinación de soluciones: CIDR y VLSM
+              hicieron más eficiente el uso del espacio, mientras que NAT y las direcciones privadas permitieron que millones de
+              redes funcionaran con pocas direcciones públicas. DHCP optimizó la asignación temporal y el mercado de transferencias
+              redistribuyó bloques ociosos. Aun así, todas son mitigaciones. La solución de fondo es <strong>IPv6</strong>, cuya
+              adopción continúa creciendo hasta convertirse en el protocolo dominante de Internet.
+            </p>
+            <p class="text">
+              <a href="temas-redes.html"><i class="fas fa-arrow-left"></i> Volver a Temas de Redes</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="footer-container" id="Contacto"></div>

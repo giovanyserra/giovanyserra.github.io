@@ -1,4 +1,4 @@
-/*************************************************************************
+﻿/*************************************************************************
  * GitHub: https://github.com/yenchiah/project-website-template
  * Version: v3.44
  * This CSS file is for the website frame
@@ -89,7 +89,7 @@ li ul {
   margin: 0;
 }
 
-/* Estilo para líneas horizontales */
+/* Estilo para lÃ­neas horizontales */
 hr {
   border: 0;
   height: 1px;
@@ -97,9 +97,9 @@ hr {
   margin: 0 0 10px 0;
 }
 
-/* Estilo para el contenedor del menú */
+/* Estilo para el contenedor del menÃº */
 .menu-container {
-  z-index: 2; /* Para asegurarse de que el menú esté por encima de otros elementos */
+  z-index: 2; /* Para asegurarse de que el menÃº estÃ© por encima de otros elementos */
   position: relative; /* Fijo en la parte superior */
   width: 100%;
   background-color: #333333;
@@ -113,7 +113,7 @@ hr {
   box-shadow: 0 0px 4px rgb(0 0 0 / 32%), 0 0px 10px rgb(0 0 0 / 23%);
 }
 
-/* Estilo para el menú */
+/* Estilo para el menÃº */
 .menu {
   position: relative;
   margin: 0 auto;
@@ -259,6 +259,41 @@ hr {
 }
 
 .menu .menu-items .dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Submenu inside dropdown */
+.menu .menu-items .dropdown .dropdown-content .dropdown-submenu {
+  position: relative;
+}
+
+.menu .menu-items .dropdown .dropdown-content .dropdown-submenu > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu .menu-items .dropdown .dropdown-content .dropdown-submenu > a i {
+  color: #666;
+  margin-left: 10px;
+  font-size: 12px;
+}
+
+.menu .menu-items .dropdown .dropdown-content .submenu-content {
+  display: none;
+  position: absolute;
+  left: 100%;
+  top: 0;
+  background-color: #f9f9f9;
+  min-width: 180px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+  border-top: 3px solid #848484;
+  border-bottom-left-radius: 2px;
+  border-bottom-right-radius: 2px;
+}
+
+.menu .menu-items .dropdown .dropdown-content .dropdown-submenu:hover > .submenu-content {
   display: block;
 }
 
@@ -1532,6 +1567,22 @@ ol.nested>li:before {
     text-align: left;
   }
 
+  .menu .menu-items .dropdown .dropdown-content .submenu-content {
+    display: block;
+    position: relative;
+    left: 0;
+    top: 0;
+    box-shadow: none;
+    border-top: 0;
+    background-color: inherit;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .menu .menu-items .dropdown .dropdown-content .dropdown-submenu > a i {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
   .image-wrap-text {
     max-width: 100%;
     margin-bottom: 20px;
@@ -1602,3 +1653,4 @@ ol.nested>li:before {
     max-width: 100%;
   }
 }
+
